@@ -324,7 +324,7 @@ main:has(> .cd-orbit) > .nv-footer {
   }
 
   .cd-orbit__instructions {
-    max-width: 14ch;
+    max-width: 13ch;
   }
 
   .cd-orbit__wheel,

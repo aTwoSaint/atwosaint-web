@@ -153,7 +153,7 @@ export function MusicOrbit({ tracks, children }: { tracks: OrbitTrack[]; childre
           </p>
           {last > 0 && (
             <nav className="cd-orbit__controls" aria-label="Browse instrumentals">
-              <button type="button" onClick={() => move(-1)} disabled={focused === 0} aria-label="Previous disc">Prev</button>
+              <button type="button" onClick={() => move(-1)} disabled={focused === 0} aria-label="Previous disc">Previous</button>
               <span className="cd-orbit__count" aria-label={`Disc ${focused + 1} of ${tracks.length}`}>{count(focused + 1)}<span aria-hidden> / </span>{count(tracks.length)}</span>
               <button type="button" onClick={() => move(1)} disabled={focused === last} aria-label="Next disc">Next</button>
             </nav>
