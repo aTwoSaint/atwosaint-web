@@ -6,13 +6,11 @@ export function Cover({
   image,
   title,
   sizes,
-  priority = false,
   eager = false,
 }: {
   image?: AlbumImage;
   title: string;
   sizes: string;
-  priority?: boolean;
   eager?: boolean;
 }) {
   if (!image) {
@@ -29,8 +27,7 @@ export function Cover({
       width={image.width}
       height={image.height}
       sizes={sizes}
-      priority={priority}
-      loading={priority || eager ? undefined : "lazy"}
+      loading={eager ? "eager" : "lazy"}
       unoptimized={image.src.endsWith(".svg")}
       className="nv-cover__img"
       draggable={false}

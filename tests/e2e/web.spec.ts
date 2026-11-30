@@ -65,8 +65,8 @@ test.describe("Catálogo de instrumentales", () => {
   test("Music abre directamente en la raíz y la barra solo muestra Music y About", async ({ browser }) => {
     const { context, page } = await open(browser);
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Instrumentals.");
-    await expect(page.locator(".cd-entry")).toHaveCount(6);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Instrumentals");
+    await expect(page.locator(".cd-orbit__track .cd-scene--link")).toHaveCount(6);
 
     const nav = page.getByRole("navigation", { name: "Main" });
     await expect(nav.getByRole("link")).toHaveText(["Music", "About"]);
@@ -92,13 +92,59 @@ test.describe("Catálogo de instrumentales", () => {
   test("el puntero inclina el disco y revela el trazo", async ({ browser }) => {
     const { context, page } = await open(browser, VIEWPORTS.escritorio, { reducedMotion: "no-preference" });
     await page.goto("/");
-    const disc = page.locator(".cd-scene").first();
+    await expect(page.locator(".cd-orbit")).toHaveAttribute("data-ready", "true");
+    const disc = page.locator(".cd-orbit__track .cd-scene--link").first();
+    await expect(disc).toBeInViewport({ ratio: 0.8 });
+    const entrance = disc.locator("..");
+    await expect(entrance).toHaveCSS("animation-name", "cd-orbit-arrive");
+    await expect.poll(() => entrance.evaluate((el) => el.getAnimations().every((animation) => animation.playState === "finished"))).toBe(true);
     const box = (await disc.boundingBox())!;
-    await page.mouse.move(box.x + 20, box.y + 30);
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.4);
     await expect.poll(() => disc.evaluate((el) => el.style.getPropertyValue("--tilt-y"))).not.toBe("");
-    await expect(disc.locator(".cd-sketch")).toHaveCSS("opacity", "0.9");
+    await expect(disc.locator(".cd-sketch")).toHaveCSS("--sketch-sweep", "360deg");
     await page.mouse.move(0, 0);
     await expect.poll(() => disc.evaluate((el) => el.style.getPropertyValue("--tilt-y"))).toBe("");
+    await context.close();
+  });
+
+  test("el scroll vertical desplaza los CDs a la izquierda y actualiza la ficha en foco", async ({ browser }) => {
+    const { context, page } = await open(browser);
+    await page.goto("/");
+    const orbit = page.locator(".cd-orbit");
+    await expect(orbit).toHaveAttribute("data-ready", "true");
+    const scene = orbit.locator(".cd-orbit__stage");
+    const top = (await scene.boundingBox())!.y;
+    const first = orbit.locator(".cd-orbit__item").first();
+    const initialLeft = (await first.boundingBox())!.x;
+    const second = orbit.locator(".cd-orbit__item").nth(1);
+    const distance = (await second.boundingBox())!.x - initialLeft;
+    await page.mouse.move(40, 360);
+    await page.mouse.wheel(0, distance);
+    await expect(orbit.getByRole("heading", { level: 2 })).toHaveText("Low Orbit (demo)");
+    await expect.poll(async () => (await first.boundingBox())!.x).toBeLessThan(initialLeft - distance * 0.85);
+    expect((await scene.boundingBox())!.y).toBeCloseTo(top, 0);
+    await orbit.getByRole("button", { name: "Next disc" }).click();
+    await expect(orbit.getByRole("heading", { level: 2 })).toHaveText("Concrete Dreams (demo)");
+    await context.close();
+  });
+
+  test("arrastrar gira el disco sin abrirlo y un clic posterior abre la ficha", async ({ browser }) => {
+    const { context, page } = await open(browser);
+    await page.goto("/");
+    const disc = page.getByRole("link", { name: "Midnight Static (demo)", exact: true });
+    await expect(disc).toBeInViewport({ ratio: 0.8 });
+    const { x, y, width, height } = (await disc.boundingBox())!;
+    await page.mouse.move(x + width * 0.29, y + height * 0.4);
+    await page.mouse.down();
+    await page.mouse.move(x + width * 0.76, y + height * 0.57, { steps: 8 });
+    await expect(disc).toHaveAttribute("data-grabbing", "true");
+    const rotation = await disc.evaluate((el) => Number.parseFloat(el.style.getPropertyValue("--drag-y")));
+    expect(rotation).toBeGreaterThan(115);
+    await page.mouse.up();
+    await expect(disc).not.toHaveAttribute("data-grabbing", "true");
+    await expect(page).toHaveURL(/\/$/);
+    await disc.click();
+    await expect(page).toHaveURL(/\/music\/demo-01$/);
     await context.close();
   });
 
@@ -120,9 +166,11 @@ test.describe("Catálogo de instrumentales", () => {
     test(`el catálogo y la ficha caben en pantalla · ${vpName}`, async ({ browser }) => {
       const { context, page } = await open(browser, viewport);
       await page.goto("/");
-      await expect(page.locator(".cd-entry")).toHaveCount(6);
-      const positions = await page.locator(".cd-slot").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left));
-      expect(new Set(positions).size).toBe(viewport.width <= 640 ? 2 : 3);
+      await expect(page.locator(".cd-orbit__track .cd-scene--link")).toHaveCount(6);
+      const discs = page.locator(".cd-orbit__track .cd-scene--link");
+      await expect(discs.first()).toBeInViewport({ ratio: 0.8 });
+      await expect(discs.nth(1)).toBeInViewport();
+      expect((await discs.first().boundingBox())!.width).toBeGreaterThan(viewport.width * 0.35);
       await noOverflow(page);
       await page.goto("/music/demo-03");
       await noOverflow(page);
