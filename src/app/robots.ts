@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/content/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] },
-    sitemap: "https://atwosaint-web.vercel.app/sitemap.xml",
+    sitemap: `${site.url}/sitemap.xml`,
   };
 }

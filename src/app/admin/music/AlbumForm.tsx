@@ -44,7 +44,7 @@ export function AlbumForm({ album }: { album?: AdminAlbum }) {
         </span>
         <input name="hover" type="file" accept="image/jpeg,image/png,image/webp,image/avif" className={field} />
         <span className="block text-xs text-muted">
-          Sustituye al fondo gris de la página mientras el cursor está sobre este proyecto. Mejor apaisada (16:9) y no muy clara en la parte baja.
+          Aparece detrás del disco al pasar el cursor en el catálogo y en el fondo de la ficha. Funciona mejor en formato apaisado (16:9).
           {album?.hoverUrl ? " Este proyecto ya tiene una." : ""}
         </span>
         <FieldError message={e.hover} />

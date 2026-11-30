@@ -40,7 +40,7 @@ export type Album = {
 };
 
 /**
- * Una instrumental publicada: es lo que se muestra como una tarjeta del carrusel y tiene su propia
+ * Una instrumental publicada: es lo que se muestra como un CD del catálogo y tiene su propia
  * página (/music/<slug>). Hereda portada e imagen de fondo del proyecto al que pertenece.
  */
 export type Beat = {
@@ -50,7 +50,7 @@ export type Beat = {
   title: string;
   artist: string;
   cover?: AlbumImage;
-  /** Imagen que sustituye al fondo de la página al enfocar el beat. */
+  /** Fondo opcional del disco en el catálogo y la ficha. */
   background?: AlbumImage;
   /** Archivo mp3/wav (vista previa). Sin audio no se puede reproducir. */
   audioUrl?: string;

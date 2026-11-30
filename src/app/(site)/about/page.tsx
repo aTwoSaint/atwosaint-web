@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="nv-page nv-prose">
+    <main className="nv-page nv-prose cd-about">
       <header className="nv-pagehead">
         <h1 className="nv-pagehead__title">{about.title}</h1>
       </header>
@@ -21,7 +21,7 @@ export default function AboutPage() {
         ))}
         <p className="nv-prose__sign">{about.signature}</p>
         <p>
-          <Link href="/music" className="nv-buy">
+          <Link href="/" className="cd-about__music">
             Listen to the beats
           </Link>
         </p>

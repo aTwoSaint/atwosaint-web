@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Terms of Use", description: "Terms of use of the aTwoSaint website." };
 
@@ -21,12 +20,6 @@ export default function TermsPage() {
         Beats are sold through Traktrain. The license you choose there (its scope, price and conditions) governs what you
         may do with the beat, and the purchase is a contract between you and the seller on that platform under its terms.
         This site only links to it.
-      </p>
-
-      <h2>Archives</h2>
-      <p>
-        The Archives section collects visual references for inspiration. Images belong to their respective authors. If
-        you own an image and want it credited or removed, write to <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
 
       <h2>Use of the site</h2>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MusicStage } from "@/components/music/MusicStage";
+import { BeatDetail } from "@/components/music/BeatDetail";
 import { SiteFooter } from "@/components/night/SiteFooter";
-import { getBeatBySlug, getBeats } from "@/lib/data/music";
+import { getBeatBySlug } from "@/lib/data/music";
 
 /** Los enlaces compartidos (/music/<slug>) llevan una tarjeta con la portada del beat. */
 export async function generateMetadata({ params }: PageProps<"/music/[slug]">): Promise<Metadata> {
@@ -23,12 +23,11 @@ export async function generateMetadata({ params }: PageProps<"/music/[slug]">): 
 
 export default async function BeatPage({ params }: PageProps<"/music/[slug]">) {
   const { slug } = await params;
-  const beats = await getBeats();
-  const beat = beats.find((b) => b.slug === slug) ?? (await getBeatBySlug(slug));
+  const beat = await getBeatBySlug(slug);
   if (!beat) notFound();
   return (
-    <main className="nv-music-page">
-      <MusicStage beats={beats} initialSlug={beat.slug} />
+    <main>
+      <BeatDetail beat={beat} />
       <SiteFooter />
     </main>
   );
