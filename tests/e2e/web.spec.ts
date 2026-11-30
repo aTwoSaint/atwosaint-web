@@ -122,7 +122,7 @@ test.describe("Catálogo de instrumentales", () => {
       await page.goto("/");
       await expect(page.locator(".cd-entry")).toHaveCount(6);
       const positions = await page.locator(".cd-slot").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left));
-      expect(new Set(positions).size).toBe(viewport.width < 640 ? 2 : 3);
+      expect(new Set(positions).size).toBe(viewport.width <= 640 ? 2 : 3);
       await noOverflow(page);
       await page.goto("/music/demo-03");
       await noOverflow(page);

@@ -9,7 +9,7 @@ export function MusicCatalog({ beats }: { beats: Beat[] }) {
   return (
     <div className="cd-catalog cd-width">
       <header className="cd-intro">
-        <p className="cd-kicker">aTwoSaint / Music</p>
+        <p className="cd-kicker">Independent hip-hop</p>
         <h1>Instrumentals<span aria-hidden>.</span></h1>
         <p className="cd-intro__copy">Pick a disc to hear a preview and license the beat on Traktrain.</p>
       </header>

@@ -204,6 +204,7 @@
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: 100%;
+  overflow: clip;
   padding: 0.65rem clamp(0.65rem, 1.5vw, 1.5rem) 0.65rem;
   isolation: isolate;
 }
