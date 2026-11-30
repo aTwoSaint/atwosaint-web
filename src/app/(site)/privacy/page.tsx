@@ -37,11 +37,6 @@ export default function PrivacyPage() {
           sign-in attempts are recorded as an anonymous code derived from the connection (never the IP address or the
           password) and deleted within 24 hours.
         </li>
-        <li>
-          <strong>On your device.</strong> A temporary marker in the browser (<code>sessionStorage</code>) remembers that
-          the welcome screen has already been shown during the visit. It holds no personal data and disappears when you
-          close the tab. See the <a href="/cookies">Cookie Policy</a>.
-        </li>
       </ul>
 
       <h2>Purchases</h2>

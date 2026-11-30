@@ -38,14 +38,6 @@ export default function CookiesPage() {
             <td>Only the site owner, after signing in</td>
             <td>8 hours</td>
           </tr>
-          <tr>
-            <td>
-              <code>atw_intro_seen</code> (sessionStorage)
-            </td>
-            <td>Remembers that the welcome screen was already shown in this visit.</td>
-            <td>Everyone; no personal data</td>
-            <td>Until the tab is closed</td>
-          </tr>
         </tbody>
       </table>
 

@@ -4,7 +4,7 @@
  */
 export const site = {
   name: "aTwoSaint",
-  url: "https://atwosaint-web.vercel.app",
+  url: "https://www.atwosaint.com",
   email: "atwosaint2@gmail.com",
   /** Redacta un correo en Gmail (enlace facilitado por el titular). */
   emailCompose: "https://mail.google.com/mail/?view=cm&to=atwosaint2%40gmail.com",
@@ -15,15 +15,6 @@ export const site = {
     tiktok: "https://www.tiktok.com/@atwosaint",
   },
 } as const;
-
-/**
- * Duración de la pantalla de bienvenida en milisegundos (se acota a 1500–2500).
- * Se puede cambiar con la variable NEXT_PUBLIC_SPLASH_MS.
- */
-export const SPLASH_MS = (() => {
-  const n = Number(process.env.NEXT_PUBLIC_SPLASH_MS);
-  return Number.isFinite(n) && n > 0 ? Math.min(2500, Math.max(1500, n)) : 2000;
-})();
 
 /**
  * Datos legales del titular. Mientras estén vacíos no se muestran; hay que completarlos antes de

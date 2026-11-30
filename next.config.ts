@@ -57,10 +57,11 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "4400kb" },
   },
   async redirects() {
-    // Las direcciones antiguas (Referencias) siguen funcionando.
+    // Las páginas retiradas llevan al catálogo.
     return [
-      { source: "/referencias", destination: "/archives", permanent: true },
-      { source: "/referencias/:slug", destination: "/archives/:slug", permanent: true },
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/archives/:path*", destination: "/", permanent: true },
+      { source: "/referencias/:path*", destination: "/", permanent: true },
     ];
   },
   async headers() {

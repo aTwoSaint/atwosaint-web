@@ -5,13 +5,13 @@ import { usePathname } from "next/navigation";
 import { useAudio } from "@/features/audio/AudioProvider";
 import { PauseIcon, PlayIcon } from "./icons";
 
-/** Qué suena, visible en las demás secciones mientras haya un beat cargado (en Music lo muestra el reproductor). */
+/** Control del beat cargado cuando su ficha no está a la vista. */
 export function MiniPlayer() {
   const { track, playing, toggle } = useAudio();
   const pathname = usePathname();
-  if (!track || pathname === "/" || pathname.startsWith("/music")) return null;
+  if (!track || pathname === `/music/${track.slug}` || pathname === `/music/${track.id}`) return null;
   return (
-    <div className="nv-mini" role="region" aria-label="Now playing" data-night-content>
+    <div className="nv-mini" role="region" aria-label="Now playing">
       <button
         type="button"
         className="nv-mini__btn"
